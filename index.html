@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приглашение — Байбол & Малика</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --night: #0d0f14;
+  --deep: #12151d;
+  --card: #181c26;
+  --rose: #c9697a;
+  --rose-light: #e8a0ac;
+  --rose-pale: #f2d0d5;
+  --sage: #6b8c74;
+  --sage-light: #9dbfa6;
+  --cream: #f5eed8;
+  --gold: #d4a853;
+  --text: #e8e0d0;
+  --muted: #8a8070;
+}
+
+body {
+  background: #080a0e;
+  font-family: 'EB Garamond', serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-image: radial-gradient(ellipse at 30% 40%, rgba(107,140,116,0.08) 0%, transparent 50%),
+                    radial-gradient(ellipse at 70% 60%, rgba(201,105,122,0.06) 0%, transparent 50%);
+}
+
+.phone-wrap {
+  width: 360px;
+  background: #0a0c10;
+  border-radius: 52px;
+  padding: 14px;
+  box-shadow:
+    0 60px 120px rgba(0,0,0,0.8),
+    0 0 0 1px rgba(255,255,255,0.06),
+    inset 0 0 0 1px rgba(255,255,255,0.03);
+  position: relative;
+}
+
+.phone-notch {
+  width: 110px;
+  height: 30px;
+  background: #0a0c10;
+  border-radius: 0 0 20px 20px;
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.phone-screen {
+  border-radius: 40px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 720px;
+  background: var(--night);
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.phone-screen::-webkit-scrollbar { display: none; }
+
+/* ───── COVER ───── */
+.page-cover {
+  height: 720px;
+  background: var(--night);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Noise texture overlay */
+.page-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* Soft gradient blobs */
+.page-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(107,140,116,0.12) 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 80%, rgba(201,105,122,0.10) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 50%, rgba(212,168,83,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Botanical branches — SVG absolute */
+.botanical-tl {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 180px;
+  opacity: 0.55;
+  animation: fadeIn 2s ease both;
+}
+.botanical-br {
+  position: absolute;
+  bottom: -10px;
+  right: -10px;
+  width: 180px;
+  opacity: 0.55;
+  transform: rotate(180deg);
+  animation: fadeIn 2s 0.3s ease both;
+}
+.botanical-tr {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 140px;
+  opacity: 0.30;
+  transform: scaleX(-1);
+  animation: fadeIn 2s 0.6s ease both;
+}
+.botanical-bl {
+  position: absolute;
+  bottom: -10px;
+  left: -10px;
+  width: 140px;
+  opacity: 0.30;
+  transform: rotate(180deg) scaleX(-1);
+  animation: fadeIn 2s 0.9s ease both;
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.cover-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 7.5px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--sage-light);
+  margin-bottom: 22px;
+  animation: fadeUp 1.2s 0.4s ease both;
+}
+
+.cover-invitation {
+  font-family: 'EB Garamond', serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+  animation: fadeUp 1.2s 0.5s ease both;
+}
+
+.cover-names {
+  font-family: 'Playfair Display', serif;
+  font-size: 46px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.05;
+  text-align: center;
+  animation: fadeUp 1.2s 0.6s ease both;
+  letter-spacing: -0.5px;
+}
+
+.cover-amp {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 28px;
+  color: var(--rose);
+  display: block;
+  line-height: 1.2;
+}
+
+.cover-rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  width: 220px;
+  animation: fadeUp 1.2s 0.7s ease both;
+}
+.cover-rule-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201,105,122,0.5), transparent);
+}
+.cover-rule-rose {
+  width: 6px;
+  height: 6px;
+  background: var(--rose);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cover-date {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 6px;
+  color: var(--gold);
+  animation: fadeUp 1.2s 0.8s ease both;
+}
+
+/* Circle badge */
+.cover-badge {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,105,122,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 26px;
+  animation: fadeUp 1.2s 0.9s ease both, rotateSlow 20s linear infinite;
+  position: relative;
+}
+.cover-badge-inner {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,105,122,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+}
+.badge-initial {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--rose-light);
+  line-height: 1;
+}
+.badge-sub {
+  font-size: 6px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 30px;
+  z-index: 3;
+  font-size: 7.5px;
+  letter-spacing: 3px;
+  color: var(--sage-light);
+  text-transform: uppercase;
+  opacity: 0;
+  animation: pulse 2s 2.5s ease infinite;
+}
+
+/* ───── INFO PAGE ───── */
+.page-info {
+  background: var(--deep);
+  padding: 0 0 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header-band {
+  background: linear-gradient(135deg, #1a1f2e 0%, #141820 100%);
+  padding: 40px 30px 30px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+.page-header-band::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201,105,122,0.4), transparent);
+}
+
+.section-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 7px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--sage-light);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.info-names {
+  text-align: center;
+}
+.info-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.1;
+}
+.info-amp {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--rose);
+  display: block;
+  margin: 4px 0;
+}
+
+.info-body {
+  padding: 0 28px;
+}
+
+.invite-para {
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: rgba(232,224,208,0.75);
+  text-align: center;
+  font-style: italic;
+  margin: 0 0 24px;
+}
+
+/* Large date card */
+.date-card {
+  border: 1px solid rgba(201,105,122,0.25);
+  border-radius: 4px;
+  background: rgba(201,105,122,0.05);
+  padding: 24px 20px;
+  text-align: center;
+  position: relative;
+  margin-bottom: 20px;
+}
+.date-card::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 1px;
+  background: var(--rose);
+}
+
+.date-number {
+  font-family: 'Cinzel', serif;
+  font-size: 64px;
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1;
+  letter-spacing: -2px;
+}
+.date-month {
+  font-family: 'EB Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--rose-light);
+  margin: 6px 0 4px;
+}
+.date-year {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: 8px;
+  color: var(--gold);
+}
+
+.details-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.detail-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 4px;
+  padding: 16px 12px;
+  text-align: center;
+}
+.detail-icon {
+  font-size: 20px;
+  margin-bottom: 8px;
+  display: block;
+}
+.detail-label {
+  font-family: 'Cinzel', serif;
+  font-size: 6.5px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--sage-light);
+  margin-bottom: 5px;
+}
+.detail-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  color: var(--cream);
+}
+
+/* ───── PROGRAM PAGE ───── */
+.page-program {
+  background: var(--night);
+  padding: 40px 28px 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-program::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(107,140,116,0.5), transparent);
+}
+
+.program-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.program-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 7px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--sage-light);
+  margin-bottom: 8px;
+}
+.program-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-style: italic;
+  color: var(--cream);
+}
+
+.timeline {
+  position: relative;
+  padding-left: 24px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    rgba(107,140,116,0.5) 10%,
+    rgba(107,140,116,0.5) 90%,
+    transparent 100%);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 24px;
+  padding-left: 18px;
+}
+.timeline-dot {
+  position: absolute;
+  left: -19px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--night);
+  border: 1.5px solid var(--sage);
+}
+.timeline-dot.special {
+  background: var(--rose);
+  border-color: var(--rose-light);
+  box-shadow: 0 0 8px rgba(201,105,122,0.4);
+}
+
+.tl-time {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--sage-light);
+  margin-bottom: 3px;
+}
+.tl-event {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  color: var(--cream);
+  margin-bottom: 3px;
+}
+.tl-desc {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* ───── CLOSING PAGE ───── */
+.page-closing {
+  background: linear-gradient(180deg, #12151d 0%, #0d1018 100%);
+  padding: 50px 28px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-closing::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(212,168,83,0.4), transparent);
+}
+
+/* Botanical watermark in closing */
+.closing-botanical {
+  position: absolute;
+  bottom: 0;
+  right: -20px;
+  width: 200px;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.heart-svg {
+  display: block;
+  margin: 0 auto 24px;
+}
+
+.closing-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.9;
+  color: rgba(232,224,208,0.7);
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 1;
+}
+.closing-quote .open-q { color: var(--rose); font-size: 30px; line-height: 0; vertical-align: -10px; }
+.closing-quote .close-q { color: var(--rose); font-size: 30px; line-height: 0; vertical-align: -10px; }
+
+.rsvp-card {
+  border: 1px solid rgba(212,168,83,0.25);
+  border-radius: 4px;
+  background: rgba(212,168,83,0.04);
+  padding: 20px;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
+}
+.rsvp-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 7px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.rsvp-text {
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgba(232,224,208,0.65);
+}
+.rsvp-text strong {
+  color: var(--cream);
+  font-weight: 500;
+}
+
+.closing-rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 auto 24px;
+  width: 200px;
+}
+.closing-rule-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(212,168,83,0.3), transparent);
+}
+.closing-rule-dot {
+  width: 5px; height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.closing-names {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-style: italic;
+  color: var(--cream);
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+.closing-names span { color: var(--rose); }
+
+.closing-hearts {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
+}
+.closing-hearts svg { animation: heartbeat 2.5s ease infinite; }
+.closing-hearts svg:nth-child(2) { animation-delay: 0.3s; }
+.closing-hearts svg:nth-child(3) { animation-delay: 0.6s; }
+
+.closing-footer {
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 5px;
+  color: rgba(212,168,83,0.35);
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+/* ───── ANIMATIONS ───── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.7; }
+}
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.18); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+  60% { transform: scale(1); }
+}
+</style>
+</head>
+<body>
+
+<div class="phone-wrap">
+  <div class="phone-notch"></div>
+  <div class="phone-screen" id="screen">
+
+    <!-- ══════ COVER ══════ -->
+    <div class="page-cover" onclick="document.getElementById('screen').scrollTo({top:720,behavior:'smooth'})">
+
+      <!-- Botanical top-left -->
+      <svg class="botanical-tl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 190 C10 150 30 120 60 100" stroke="#6b8c74" stroke-width="1.2" fill="none"/>
+        <path d="M10 190 C40 170 70 160 100 170" stroke="#6b8c74" stroke-width="0.8" fill="none"/>
+        <!-- Leaves on main stem -->
+        <path d="M25 160 C10 140 5 120 20 110 C30 130 30 145 25 160Z" fill="rgba(107,140,116,0.4)" stroke="#6b8c74" stroke-width="0.6"/>
+        <path d="M38 138 C55 120 70 115 75 128 C55 132 44 138 38 138Z" fill="rgba(107,140,116,0.3)" stroke="#6b8c74" stroke-width="0.6"/>
+        <path d="M52 118 C40 96 42 78 56 72 C60 92 58 108 52 118Z" fill="rgba(107,140,116,0.4)" stroke="#6b8c74" stroke-width="0.6"/>
+        <!-- Small flowers -->
+        <circle cx="60" cy="100" r="4" fill="none" stroke="#c9697a" stroke-width="0.8"/>
+        <circle cx="60" cy="100" r="1.5" fill="#c9697a" opacity="0.7"/>
+        <circle cx="58" cy="95" r="2" fill="none" stroke="#c9697a" stroke-width="0.6" opacity="0.5"/>
+        <!-- Rose petals suggestion -->
+        <path d="M15 185 C18 178 22 175 25 178 C22 182 18 184 15 185Z" fill="rgba(201,105,122,0.3)" stroke="#c9697a" stroke-width="0.5"/>
+        <path d="M20 188 C25 183 30 181 32 184 C27 187 22 188 20 188Z" fill="rgba(201,105,122,0.25)" stroke="#c9697a" stroke-width="0.5"/>
+        <!-- Extra small leaves -->
+        <path d="M68 172 C75 160 82 158 84 166 C78 169 72 171 68 172Z" fill="rgba(107,140,116,0.3)" stroke="#6b8c74" stroke-width="0.5"/>
+        <path d="M80 175 C84 165 90 162 92 170 C88 173 83 175 80 175Z" fill="rgba(107,140,116,0.25)" stroke="#6b8c74" stroke-width="0.5"/>
+        <!-- Dots / berries -->
+        <circle cx="78" cy="155" r="2.5" fill="rgba(201,105,122,0.4)"/>
+        <circle cx="83" cy="151" r="1.5" fill="rgba(201,105,122,0.3)"/>
+        <circle cx="87" cy="157" r="2" fill="rgba(201,105,122,0.35)"/>
+      </svg>
+
+      <!-- Botanical bottom-right -->
+      <svg class="botanical-br" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 190 C10 150 30 120 60 100" stroke="#6b8c74" stroke-width="1.2" fill="none"/>
+        <path d="M10 190 C40 170 70 160 100 170" stroke="#6b8c74" stroke-width="0.8" fill="none"/>
+        <path d="M25 160 C10 140 5 120 20 110 C30 130 30 145 25 160Z" fill="rgba(107,140,116,0.4)" stroke="#6b8c74" stroke-width="0.6"/>
+        <path d="M38 138 C55 120 70 115 75 128 C55 132 44 138 38 138Z" fill="rgba(107,140,116,0.3)" stroke="#6b8c74" stroke-width="0.6"/>
+        <path d="M52 118 C40 96 42 78 56 72 C60 92 58 108 52 118Z" fill="rgba(107,140,116,0.4)" stroke="#6b8c74" stroke-width="0.6"/>
+        <circle cx="60" cy="100" r="4" fill="none" stroke="#c9697a" stroke-width="0.8"/>
+        <circle cx="60" cy="100" r="1.5" fill="#c9697a" opacity="0.7"/>
+        <path d="M15 185 C18 178 22 175 25 178 C22 182 18 184 15 185Z" fill="rgba(201,105,122,0.3)" stroke="#c9697a" stroke-width="0.5"/>
+        <path d="M20 188 C25 183 30 181 32 184 C27 187 22 188 20 188Z" fill="rgba(201,105,122,0.25)" stroke="#c9697a" stroke-width="0.5"/>
+        <circle cx="78" cy="155" r="2.5" fill="rgba(201,105,122,0.4)"/>
+        <circle cx="83" cy="151" r="1.5" fill="rgba(201,105,122,0.3)"/>
+      </svg>
+
+      <!-- Botanical top-right (lighter) -->
+      <svg class="botanical-tr" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 190 C10 150 30 120 60 100" stroke="#6b8c74" stroke-width="1" fill="none"/>
+        <path d="M25 160 C10 140 5 120 20 110 C30 130 30 145 25 160Z" fill="rgba(107,140,116,0.3)" stroke="#6b8c74" stroke-width="0.5"/>
+        <path d="M38 138 C55 120 70 115 75 128 C55 132 44 138 38 138Z" fill="rgba(107,140,116,0.2)" stroke="#6b8c74" stroke-width="0.5"/>
+        <circle cx="60" cy="100" r="3" fill="none" stroke="#c9697a" stroke-width="0.7" opacity="0.6"/>
+      </svg>
+
+      <!-- Botanical bottom-left (lighter) -->
+      <svg class="botanical-bl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 190 C10 150 30 120 60 100" stroke="#6b8c74" stroke-width="1" fill="none"/>
+        <path d="M25 160 C10 140 5 120 20 110 C30 130 30 145 25 160Z" fill="rgba(107,140,116,0.3)" stroke="#6b8c74" stroke-width="0.5"/>
+        <path d="M10 190 C40 170 70 160 100 170" stroke="#6b8c74" stroke-width="0.7" fill="none"/>
+        <circle cx="60" cy="100" r="3" fill="none" stroke="#c9697a" stroke-width="0.7" opacity="0.6"/>
+      </svg>
+
+      <div class="cover-content">
+        <div class="cover-eyebrow">Торжественное приглашение</div>
+        <div class="cover-invitation">Вы приглашены на свадьбу</div>
+
+        <div class="cover-names">
+          Байбол<br>
+          <span class="cover-amp">&amp;</span>
+          Малика
+        </div>
+
+        <div class="cover-rule">
+          <div class="cover-rule-line"></div>
+          <div class="cover-rule-rose"></div>
+          <div class="cover-rule-line"></div>
+        </div>
+
+        <div class="cover-date">06 · 06 · 2026</div>
+
+        <div class="cover-badge">
+          <div class="cover-badge-inner">
+            <div class="badge-initial">B&M</div>
+            <div class="badge-sub">Нажмите</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint">листайте вниз</div>
+    </div>
+
+    <!-- ══════ INFO PAGE ══════ -->
+    <div class="page-info">
+      <div class="page-header-band">
+        <div class="section-eyebrow">— с радостью сообщаем —</div>
+        <div class="info-names">
+          <div class="info-name">Байбол</div>
+          <span class="info-amp">&amp;</span>
+          <div class="info-name">Малика</div>
+        </div>
+      </div>
+
+      <div class="info-body">
+        <p class="invite-para">
+          С великой радостью мы приглашаем вас разделить с нами самый счастливый день нашей жизни — день нашего бракосочетания.
+        </p>
+
+        <div class="date-card">
+          <div class="date-number">06</div>
+          <div class="date-month">Июня · Суббота</div>
+          <div class="date-year">2 0 2 6</div>
+        </div>
+
+        <div class="details-row">
+          <div class="detail-card">
+            <span class="detail-icon">🕖</span>
+            <div class="detail-label">Время начала</div>
+            <div class="detail-value">19:00</div>
+          </div>
+          <div class="detail-card">
+            <span class="detail-icon">🏛</span>
+            <div class="detail-label">Место</div>
+            <div class="detail-value" style="font-size:12px; line-height:1.3">Ноокен рестораны</div>
+          </div>
+        </div>
+
+        <p class="invite-para" style="font-size:13px; margin-top:4px;">
+          Ваше присутствие станет лучшим подарком и украсит этот незабываемый вечер.
+        </p>
+      </div>
+    </div>
+
+    <!-- ══════ PROGRAM PAGE ══════ -->
+    <div class="page-program">
+      <div class="program-header">
+        <div class="program-eyebrow">— план торжества —</div>
+        <div class="program-title">Программа вечера</div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="tl-time">19:00</div>
+          <div class="tl-event">Встреча гостей</div>
+          <div class="tl-desc">Сбор гостей, приветственные напитки и лёгкие закуски</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot special"></div>
+          <div class="tl-time">19:30</div>
+          <div class="tl-event">Торжественная церемония</div>
+          <div class="tl-desc">Обряд бракосочетания — священный момент соединения двух сердец</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="tl-time">20:00</div>
+          <div class="tl-event">Праздничный банкет</div>
+          <div class="tl-desc">Торжественный ужин, тосты и поздравления гостей</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot special"></div>
+          <div class="tl-time">21:00</div>
+          <div class="tl-event">Первый танец</div>
+          <div class="tl-desc">Вальс молодожёнов и зажигательная дискотека</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="tl-time">22:00</div>
+          <div class="tl-event">Торт молодожёнов</div>
+          <div class="tl-desc">Разрезание свадебного торта и праздничный десерт</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ CLOSING PAGE ══════ -->
+    <div class="page-closing">
+
+      <!-- Botanical watermark -->
+      <svg class="closing-botanical" viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 290 C100 240 80 200 60 170 C40 140 20 120 10 80" stroke="white" stroke-width="1.5" fill="none"/>
+        <path d="M70 220 C50 200 40 178 55 165 C65 185 68 205 70 220Z" fill="white"/>
+        <path d="M85 185 C100 165 115 162 118 175 C102 180 90 185 85 185Z" fill="white"/>
+        <path d="M60 155 C45 130 48 110 62 104 C66 124 64 142 60 155Z" fill="white"/>
+        <path d="M100 290 C130 270 155 265 170 278" stroke="white" stroke-width="1" fill="none"/>
+        <path d="M125 280 C138 265 148 263 150 272 C140 275 130 279 125 280Z" fill="white"/>
+      </svg>
+
+      <svg class="heart-svg" width="48" height="44" viewBox="0 0 48 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 40 C24 40 4 28 4 15 C4 8 9 4 15 4 C19 4 22.5 6 24 9 C25.5 6 29 4 33 4 C39 4 44 8 44 15 C44 28 24 40 24 40Z" fill="none" stroke="#c9697a" stroke-width="1.5"/>
+        <path d="M24 34 C24 34 8 24 8 15 C8 10 12 8 15 8 C18.5 8 21 10 24 13" fill="none" stroke="rgba(201,105,122,0.3)" stroke-width="1"/>
+      </svg>
+
+      <p class="closing-quote">
+        <span class="open-q">"</span>Любовь терпелива, любовь добра. Она всегда защищает, всегда надеется, всегда стойко переносит.<span class="close-q">"</span>
+      </p>
+
+      <div class="rsvp-card">
+        <div class="rsvp-eyebrow">— подтверждение участия —</div>
+        <p class="rsvp-text">
+          Просим подтвердить ваше присутствие до <strong>30 мая 2026</strong>.<br>
+          Ваш ответ поможет нам подготовиться к встрече каждого гостя с теплотой и заботой.
+        </p>
+      </div>
+
+      <div class="closing-rule">
+        <div class="closing-rule-line"></div>
+        <div class="closing-rule-dot"></div>
+        <div class="closing-rule-line"></div>
+      </div>
+
+      <div class="closing-names">Байбол <span>&amp;</span> Малика</div>
+
+      <div class="closing-hearts">
+        <svg width="14" height="13" viewBox="0 0 14 13" fill="none">
+          <path d="M7 12 C7 12 1 8 1 4.5 C1 2.5 2.5 1 4.5 1 C5.8 1 6.6 1.7 7 2.5 C7.4 1.7 8.2 1 9.5 1 C11.5 1 13 2.5 13 4.5 C13 8 7 12 7 12Z" fill="rgba(201,105,122,0.6)" stroke="#c9697a" stroke-width="0.8"/>
+        </svg>
+        <svg width="18" height="16" viewBox="0 0 18 16" fill="none">
+          <path d="M9 15 C9 15 1 10 1 5.5 C1 3 2.8 1 5.5 1 C7.2 1 8.3 2 9 3.2 C9.7 2 10.8 1 12.5 1 C15.2 1 17 3 17 5.5 C17 10 9 15 9 15Z" fill="rgba(201,105,122,0.8)" stroke="#c9697a" stroke-width="0.8"/>
+        </svg>
+        <svg width="14" height="13" viewBox="0 0 14 13" fill="none">
+          <path d="M7 12 C7 12 1 8 1 4.5 C1 2.5 2.5 1 4.5 1 C5.8 1 6.6 1.7 7 2.5 C7.4 1.7 8.2 1 9.5 1 C11.5 1 13 2.5 13 4.5 C13 8 7 12 7 12Z" fill="rgba(201,105,122,0.6)" stroke="#c9697a" stroke-width="0.8"/>
+        </svg>
+      </div>
+
+      <div class="closing-footer">06 · 06 · 2026</div>
+    </div>
+
+  </div><!-- /phone-screen -->
+</div><!-- /phone-wrap -->
+
+</body>
+</html>
